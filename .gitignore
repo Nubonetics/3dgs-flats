@@ -16,3 +16,5 @@ eval*
 data_preparation/PlaneRecNet
 data_preparation/sam2/tmp
 data_preparation/sam2/results
+# Pixi environment (commit the lockfile, not the environment)
+.pixi/
