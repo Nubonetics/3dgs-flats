@@ -44,3 +44,4 @@ init-submodules = "git submodule update --init --recursive -- submodules/diff-ga
 build-cuda = { cmd = "CUDA_HOME=\"$CONDA_PREFIX\" CUDA_PATH=\"$CONDA_PREFIX\" python -m pip install --no-deps --no-build-isolation ./submodules/diff-gaussian-rasterization ./submodules/simple-knn 'torch_kdtree @ git+https://github.com/thomgrand/torch_kdtree.git@5b6752985e5d8f21deb131bc394cde1f3baeabc3'", depends-on = ["init-submodules"] }
 check-cuda = "python scripts/check_pixi_cuda.py"
 trainer-help = "python train_planar.py --help"
+setup-and-check = { cmd = "python scripts/check_pixi_cuda.py && python train_planar.py --help", depends-on = ["build-cuda"] }

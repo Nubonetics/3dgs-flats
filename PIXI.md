@@ -5,10 +5,10 @@ This is the Linux x86-64/NVIDIA environment for Gaussian Flats. On Atlas, run th
 ```sh
 pixi lock --check
 pixi install --locked
-pixi run build-cuda
-pixi run check-cuda
-pixi run trainer-help
+pixi run --locked setup-and-check
 ```
+
+For individual steps, use `pixi run --locked build-cuda`, `pixi run --locked check-cuda`, or `pixi run --locked trainer-help`.
 
 The manifest follows upstream `environment.yml`: Python 3.10, PyTorch 2.4.1, CUDA 12.1 and GCC 11. The compiled CUDA extensions require the pinned submodule revisions and the pinned `torch_kdtree` source. They are built into the Pixi environment by `build-cuda` rather than being compiled while solving the lock. This avoids needing a GPU during dependency resolution. The default CUDA architecture is `7.5` (Atlas RTX 2080); change `TORCH_CUDA_ARCH_LIST` in the manifest if targeting another NVIDIA card.
 
